@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 엔지니어 실전 이직 면접 치트시트 — 23쪽 PDF</title>
+<meta name="description" content="서류 통과율을 바꾸는 경력기술서 공식, 데이터 파이프라인 기술면접 25문항, SQL·모델링 함정 체크리스트, 1분 자기소개와 역질문까지. 2~6년차 데이터 엔지니어를 위한 23쪽 실전 PDF.">
+<meta property="og:title" content="데이터 엔지니어 실전 이직 면접 치트시트">
+<meta property="og:description" content="서류 · 기술면접 25문항 · SQL 함정 · 자기소개를 한 권으로. 23쪽 PDF, 9,900원.">
+<meta property="og:image" content="preview-1.png">
+<meta name="theme-color" content="#101C33">
+<style>
+  :root{
+    --navy:#101C33; --ink:#1B2432; --muted:#5A6675; --line:#E2E6EB;
+    --orange:#D9822B; --orange-dark:#B96A19; --teal:#0E6E6E; --cream:#F7F5F1;
+    --card:#FFFFFF; --shadow:0 10px 30px rgba(16,28,51,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:#FBFAF8; color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{width:min(1080px,100% - 40px); margin-inline:auto;}
+  .narrow{width:min(760px,100% - 40px); margin-inline:auto;}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky; top:0; z-index:40; background:rgba(251,250,248,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0;}
+  .brand{font-weight:800; letter-spacing:.08em; font-size:12px; color:var(--navy); display:flex; align-items:center; gap:8px;}
+  .brand i{width:10px;height:10px;background:var(--orange); display:inline-block; border-radius:2px;}
+  .nav .mini{font-size:13px; font-weight:700; padding:9px 14px; border-radius:999px; background:var(--navy); color:#fff; border:0; cursor:pointer;}
+  .nav .mini:hover{background:#1D2E4F;}
+
+  /* ---------- generic ---------- */
+  section{padding:clamp(52px,8vw,88px) 0;}
+  h2{font-size:clamp(22px,3.4vw,32px); line-height:1.3; letter-spacing:-.01em; margin:0 0 10px; color:var(--navy); font-weight:800;}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--orange); text-transform:uppercase; margin:0 0 12px;}
+  .sub{color:var(--muted); margin:0 0 28px; font-size:clamp(14px,1.6vw,16px);}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--orange); color:#fff; border:0; border-radius:12px; cursor:pointer;
+    font-weight:800; font-size:16px; padding:16px 26px; text-decoration:none;
+    box-shadow:0 8px 20px rgba(217,130,43,.28); transition:transform .15s ease, background .15s ease;
+    font-family:inherit;
+  }
+  .btn:hover{background:var(--orange-dark); transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn.ghost{background:#fff; color:var(--navy); border:1.5px solid var(--line); box-shadow:none;}
+  .btn.ghost:hover{border-color:var(--navy); background:#fff;}
+  .btn.block{width:100%;}
+
+  /* ---------- hero ---------- */
+  .hero{background:
+      radial-gradient(1100px 480px at 82% -10%, rgba(217,130,43,.20), transparent 62%),
+      radial-gradient(900px 500px at 0% 110%, rgba(14,110,110,.16), transparent 60%),
+      var(--navy);
+    color:#fff; padding:clamp(48px,7vw,84px) 0 0;}
+  .hero .wrap{display:grid; gap:clamp(28px,4vw,48px);}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.02em;
+    color:#F3C08A; background:rgba(217,130,43,.14); border:1px solid rgba(217,130,43,.38);
+    padding:7px 12px; border-radius:999px; margin-bottom:20px;}
+  .hero h1{font-size:clamp(30px,6vw,52px); line-height:1.18; letter-spacing:-.02em; margin:0 0 16px; font-weight:800;}
+  .hero h1 em{font-style:normal; color:#E9A45B;}
+  .lede{color:#C7D0DC; font-size:clamp(14.5px,1.8vw,17px); margin:0 0 22px; max-width:36em;}
+  .hero .checks{list-style:none; padding:0; margin:0 0 26px; display:grid; gap:9px;}
+  .hero .checks li{display:flex; gap:10px; font-size:14.5px; color:#DCE3EC;}
+  .hero .checks li b{color:#fff; font-weight:700;}
+  .hero .checks svg{flex:none; margin-top:4px;}
+  .price{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 16px;}
+  .price .now{font-size:clamp(28px,4vw,36px); font-weight:800; color:#fff;}
+  .price .was{color:#8C99AB; text-decoration:line-through; font-size:16px;}
+  .price .off{background:var(--orange); color:#fff; font-size:12px; font-weight:800; padding:4px 8px; border-radius:6px;}
+  .hero .micro{color:#8C99AB; font-size:12.5px; margin:12px 0 0;}
+  .hero .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+  .hero .hero-shot{margin-top:clamp(28px,4vw,44px); border-radius:18px 18px 0 0; overflow:hidden;
+    box-shadow:0 -1px 0 rgba(255,255,255,.08) inset, 0 30px 60px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.10); border-bottom:0;}
+  .hero .hero-shot img{width:100%;}
+  .hero-inner{display:grid; gap:8px; grid-template-columns:1fr;}
+  @media (min-width:900px){
+    .hero-inner{grid-template-columns:1.05fr .95fr; align-items:center;}
+    .hero .hero-shot{margin-top:0;}
+  }
+
+  /* ---------- problem ---------- */
+  .grid{display:grid; gap:16px; grid-template-columns:1fr;}
+  @media (min-width:720px){ .grid.g2{grid-template-columns:repeat(2,1fr);} .grid.g3{grid-template-columns:repeat(3,1fr);} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+  .card h3{margin:0 0 8px; font-size:16.5px; color:var(--navy); font-weight:800;}
+  .card p{margin:0; color:var(--muted); font-size:14.5px;}
+  .card .no{font-size:12px; font-weight:800; color:var(--orange); letter-spacing:.1em; display:block; margin-bottom:8px;}
+
+  /* ---------- toc ---------- */
+  .toc{display:grid; gap:14px;}
+  .chap{display:grid; grid-template-columns:auto 1fr; gap:16px; background:#fff; border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow);}
+  .chap .num{font-size:13px; font-weight:800; color:var(--orange); letter-spacing:.06em; padding-top:2px;}
+  .chap h3{margin:0 0 6px; font-size:16.5px; color:var(--navy);}
+  .chap p{margin:0 0 8px; color:var(--muted); font-size:14px;}
+  .chap ul{margin:0; padding-left:18px; color:var(--ink); font-size:13.5px;}
+  .chap li{margin:2px 0;}
+  .chap .pages{font-size:12px; color:#8C99AB; margin-top:10px;}
+
+  /* ---------- preview ---------- */
+  .preview{background:var(--cream);}
+  .shots{display:grid; gap:18px; grid-template-columns:1fr;}
+  @media (min-width:760px){ .shots{grid-template-columns:repeat(3,1fr);} }
+  .shot{position:relative; border-radius:14px; overflow:hidden; background:#fff; border:1px solid var(--line);
+    box-shadow:0 18px 40px rgba(16,28,51,.12); cursor:zoom-in; transition:transform .18s ease;}
+  .shot:hover{transform:translateY(-4px);}
+  .shot img{width:100%; height:auto;}
+  .shot span{position:absolute; left:12px; bottom:12px; background:rgba(16,28,51,.86); color:#fff;
+    font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:6px;}
+
+  /* ---------- fit ---------- */
+  .fit{display:grid; gap:16px; grid-template-columns:1fr;}
+  @media (min-width:760px){ .fit{grid-template-columns:1fr 1fr;} }
+  .fit .col{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow);}
+  .fit h3{margin:0 0 14px; font-size:15px; letter-spacing:.02em; color:var(--navy);}
+  .fit ul{list-style:none; margin:0; padding:0; display:grid; gap:10px; font-size:14.5px;}
+  .fit li{display:flex; gap:10px; align-items:flex-start;}
+  .fit .yes li::before{content:"✓"; color:var(--teal); font-weight:800;}
+  .fit .no li::before{content:"—"; color:#B3BBC7; font-weight:800;}
+
+  /* ---------- how ---------- */
+  .steps{counter-reset:step; display:grid; gap:14px;}
+  .step{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; background:#fff;
+    border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px;}
+  .step .dot{width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-weight:800;
+    font-size:13px; display:grid; place-items:center;}
+  .step h3{margin:0 0 4px; font-size:15.5px; color:var(--navy);}
+  .step p{margin:0; color:var(--muted); font-size:14px;}
+
+  /* ---------- faq ---------- */
+  details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px;}
+  details[open]{box-shadow:var(--shadow);}
+  summary{cursor:pointer; font-weight:700; color:var(--navy); font-size:15px; list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+"; float:right; color:var(--orange); font-weight:800;}
+  details[open] summary::after{content:"–";}
+  details p{margin:12px 0 0; color:var(--muted); font-size:14px;}
+
+  /* ---------- final ---------- */
+  .final{background:var(--navy); color:#fff;}
+  .final h2{color:#fff;}
+  .final p{color:#C7D0DC;}
+  .final .price .now{color:#fff;}
+
+  /* ---------- footer ---------- */
+  footer{background:#0C1526; color:#7C8899; font-size:12.5px; padding:34px 0 90px;}
+  footer .wrap{display:grid; gap:8px;}
+  footer b{color:#C7D0DC;}
+
+  /* ---------- sticky cta (mobile) ---------- */
+  .sticky{position:fixed; left:0; right:0; bottom:0; z-index:45; background:rgba(16,28,51,.96);
+    backdrop-filter:blur(8px); border-top:1px solid rgba(255,255,255,.1); padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex; align-items:center; gap:12px; justify-content:space-between; color:#fff;}
+  .sticky .p{font-weight:800; font-size:15px;}
+  .sticky .p small{display:block; font-weight:500; font-size:11px; color:#9AA6B6; text-decoration:line-through;}
+  .sticky .btn{padding:12px 18px; font-size:14px;}
+  @media (min-width:900px){ .sticky{display:none;} footer{padding-bottom:34px;} }
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:16px;}
+  .modal.open{display:flex;}
+  .modal .backdrop{position:absolute; inset:0; background:rgba(9,15,27,.66); backdrop-filter:blur(3px);}
+  .sheet{position:relative; background:#fff; width:min(480px,100%); max-height:92vh; overflow:auto;
+    border-radius:18px; padding:24px; box-shadow:0 30px 80px rgba(0,0,0,.35); animation:up .22s ease;}
+  @keyframes up{from{transform:translateY(14px); opacity:0;} to{transform:none; opacity:1;}}
+  .sheet h3{margin:0 0 4px; font-size:18px; color:var(--navy);}
+  .sheet .prod{color:var(--muted); font-size:13px; margin:0 0 16px;}
+  .sheet .amount{display:flex; justify-content:space-between; align-items:baseline; background:var(--cream);
+    border-radius:12px; padding:12px 14px; margin-bottom:18px;}
+  .sheet .amount b{font-size:20px; color:var(--navy);}
+  .sheet label{display:block; font-size:13px; font-weight:700; color:var(--navy); margin:0 0 6px;}
+  .sheet input[type=email]{width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:15px; font-family:inherit; color:var(--ink); background:#fff;}
+  .sheet input[type=email]:focus{outline:none; border-color:var(--orange);}
+  .hint{font-size:12px; color:var(--muted); margin:6px 0 16px;}
+  .sheet .btn{margin-bottom:10px;}
+  .sheet .close{position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--line); background:#fff; font-size:18px; line-height:1; color:var(--muted); cursor:pointer;}
+  .acct{border:1px solid var(--line); border-radius:12px; padding:4px 14px; margin-bottom:14px;}
+  .acct .row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--line);}
+  .acct .row:last-child{border-bottom:0;}
+  .acct .k{font-size:12px; color:var(--muted);}
+  .acct .v{font-weight:800; color:var(--navy); font-size:15px; letter-spacing:.01em;}
+  .copy{border:1px solid var(--line); background:#fff; color:var(--muted); font-size:11.5px; font-weight:700;
+    padding:6px 9px; border-radius:8px; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .copy:hover{border-color:var(--navy); color:var(--navy);}
+  .copy.done{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .note{background:#FDF6EE; border-left:3px solid var(--orange); border-radius:8px; padding:11px 13px;
+    font-size:12.5px; color:#7A5320; margin:0 0 14px;}
+  .orderbox{background:var(--cream); border-radius:12px; padding:12px 14px; font-size:12.5px; color:var(--ink);
+    white-space:pre-wrap; margin:0 0 12px; border:1px dashed #D8CFC2;}
+  .back{background:none; border:0; color:var(--muted); font-size:13px; text-decoration:underline; cursor:pointer; padding:6px 0; font-family:inherit;}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; background:rgba(9,15,27,.92); padding:18px;}
+  .lb.open{display:flex;}
+  .lb img{max-width:min(720px,100%); max-height:92vh; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.5);}
+  .lb .x{position:absolute; top:16px; right:18px; background:none; border:0; color:#fff; font-size:30px; cursor:pointer;}
+
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><i></i>DE CAREER KIT</a>
+    <button class="mini js-open">9,900원 구매</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">2026 개정판 · A4 23쪽 PDF</span>
+        <h1>데이터 엔지니어<br><em>실전 이직 면접</em> 치트시트</h1>
+        <p class="lede">서류 탈락을 줄이는 경력기술서 공식부터, 파이프라인 기술면접 25문항, SQL 함정, 1분 자기소개까지 — 2~6년차 데이터 엔지니어가 실제 면접에서 쓰는 순서로 정리했습니다.</p>
+        <ul class="checks">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="#E9A45B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>기술면접 25문항</b> — 결론 → 근거 → 경험과 경계, 45초 답변</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="#E9A45B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SQL·모델링 함정 6문제</b> — 윈도우 함수, NULL, fan-out, 파티션</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="#E9A45B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>서류 5칸 카드</b> — 문제·판단·실행·결과·남긴 것</span></li>
+        </ul>
+        <div class="price">
+          <span class="now">9,900원</span>
+          <span class="was">19,900원</span>
+          <span class="off">런칭 50%</span>
+        </div>
+        <div class="cta-row">
+          <button class="btn js-open">9,900원에 구매하기 →</button>
+        </div>
+        <p class="micro">결제 확인 후 24시간 내 PDF 발송 · 휴대폰에서 바로 열람</p>
+      </div>
+      <div class="hero-shot">
+        <img src="preview-1.png" alt="치트시트 표지 미리보기" width="1241" height="1754">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <p class="eyebrow">Why</p>
+      <h2>서류는 통과하는데, 면접에서 자꾸 막히는 이유</h2>
+      <p class="sub">실력이 부족해서가 아니라, 꺼내는 순서가 정리되지 않았기 때문입니다.</p>
+      <div class="grid g3">
+        <div class="card"><span class="no">01</span><h3>"무엇을 했는지"만 쓴다</h3><p>담당·수행·참여로 끝나는 문장은 7초 안에 읽히지 않습니다. 규모·판단·결과가 한 문장에 있어야 통과합니다.</p></div>
+        <div class="card"><span class="no">02</span><h3>답변이 길어지고 흐려진다</h3><p>결론 없이 배경부터 설명하면 면접관은 30초 뒤에 다른 질문을 합니다. 결론 → 근거 → 경험의 3문장 구조가 필요합니다.</p></div>
+        <div class="card"><span class="no">03</span><h3>경계를 말하지 못한다</h3><p>"다 해봤다"는 답은 꼬리질문 한 번에 무너집니다. 해본 것과 안 해본 것을 나눠 말하는 것이 신뢰의 시작입니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <section id="toc" style="background:#fff;">
+    <div class="wrap">
+      <p class="eyebrow">Contents</p>
+      <h2>23쪽, 다섯 장 — 순서대로 읽으면 준비가 끝납니다</h2>
+      <p class="sub">각 장은 그 자체로 쓸 수 있게 만들었습니다. 급하면 필요한 장부터 읽어도 됩니다.</p>
+      <div class="toc">
+        <article class="chap">
+          <div class="num">CH 01</div>
+          <div>
+            <h3>서류 통과율을 바꾸는 경력기술서 구조화 공식</h3>
+            <p>7초 스캔과 90초 정독이 보는 것이 다릅니다. 다섯 칸 카드와 Before/After 세 가지 형태로 다시 씁니다.</p>
+            <ul>
+              <li>5칸 카드 (문제·판단·실행·결과·남긴 것) + 수치를 만드는 여섯 축</li>
+              <li>Before/After 예시 3종, 공고 키워드 → 내 문장 매핑</li>
+              <li>감점 10가지, 4쪽 구성안, 400자 예시, 제출 전 12항목</li>
+            </ul>
+            <div class="pages">4쪽</div>
+          </div>
+        </article>
+        <article class="chap">
+          <div class="num">CH 02</div>
+          <div>
+            <h3>데이터 파이프라인 기술면접 빈출 25문항</h3>
+            <p>Spark·PySpark, 셔플과 OOM, DW/DM, SCD, Airflow 설계, 3,000개 DAG 전환 사례, 이기종 DB 7종, Oracle→PostgreSQL, CDC와 스트리밍, 비용 최적화까지.</p>
+            <ul>
+              <li>문항마다 결론 → 근거 → 경험과 경계 + 꼬리질문 대비</li>
+              <li>설계형 질문 4단 답변, 헷갈리는 개념 16개 한 줄 정의</li>
+            </ul>
+            <div class="pages">6쪽</div>
+          </div>
+        </article>
+        <article class="chap">
+          <div class="num">CH 03</div>
+          <div>
+            <h3>SQL · 데이터 모델링 실전 함정 체크리스트</h3>
+            <p>실무 사고의 대부분은 어려운 문법이 아니라 NULL·조인 중복·경계값·프레임 기본값에서 나옵니다.</p>
+            <ul>
+              <li>윈도우 함수 5함정, NULL·조인 4함정, 날짜·타입</li>
+              <li>파티셔닝·클러스터링·인덱스 선택 표, OOM 트러블슈팅 7단계</li>
+              <li>실전 문제 6개와 해설, 스타스키마 예시, 지표 정의서 템플릿</li>
+            </ul>
+            <div class="pages">4쪽</div>
+          </div>
+        </article>
+        <article class="chap">
+          <div class="num">CH 04</div>
+          <div>
+            <h3>1분 자기소개 · 컬처핏 · 역질문</h3>
+            <p>기술 답변의 신뢰를 결정하는 것은 결국 말의 순서와 태도입니다.</p>
+            <ul>
+              <li>1분 자기소개 4문장 공식 + 완성 예시 2편 + 30초 버전</li>
+              <li>퇴사 사유 15초, 지원 동기 3단, 컬처핏 8문항</li>
+              <li>역질문 8개(면접관별 선택), 연봉·처우 프레임, 답변 예시 3편</li>
+            </ul>
+            <div class="pages">5쪽</div>
+          </div>
+        </article>
+        <article class="chap">
+          <div class="num">CH 05</div>
+          <div>
+            <h3>D-7부터 D+1까지 — 면접 운영과 템플릿</h3>
+            <p>준비의 마지막 10%가 당일의 90%를 결정합니다. 체크리스트와 빈칸 템플릿만 남겼습니다.</p>
+            <ul>
+              <li>D-7~D-1 체크리스트, 당일 운영표, D+1 복기표</li>
+              <li>수치 팩트시트 양식, 답변 카드 템플릿, 문장 카드 8개</li>
+            </ul>
+            <div class="pages">2쪽</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section id="preview" class="preview">
+    <div class="wrap">
+      <p class="eyebrow">Preview</p>
+      <h2>실제 PDF 3쪽을 그대로</h2>
+      <p class="sub">표지 · 목차 · 1장 첫 페이지. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <div class="shots">
+        <figure class="shot" data-src="preview-1.png"><img src="preview-1.png" alt="PDF 표지" loading="lazy"><span>1쪽 · 표지</span></figure>
+        <figure class="shot" data-src="preview-2.png"><img src="preview-2.png" alt="PDF 목차" loading="lazy"><span>2쪽 · 목차</span></figure>
+        <figure class="shot" data-src="preview-3.png"><img src="preview-3.png" alt="PDF 1장 첫 페이지" loading="lazy"><span>3쪽 · 1장</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why" style="background:#fff;">
+    <div class="wrap">
+      <p class="eyebrow">Difference</p>
+      <h2>흔한 면접 요약집과 다른 세 가지</h2>
+      <div class="grid g3">
+        <div class="card"><h3>① 숫자에 기준을 붙였다</h3><p>"3,000개, 15일" 같은 숫자마다 무엇을 기준으로 센 것인지 함께 적었습니다. 면접에서 숫자의 출처를 물어도 답이 나옵니다.</p></div>
+        <div class="card"><h3>② 경계를 말하는 법을 넣었다</h3><p>모든 답변에 "해본 것 / 개념만 아는 것 / 안 해본 것"을 나눠 말하는 문장을 넣었습니다. 이게 꼬리질문을 막는 유일한 방법입니다.</p></div>
+        <div class="card"><h3>③ 현장 기준으로만 썼다</h3><p>실제 면접에서 나온 질문과 막힌 지점을 바탕으로, 2~6년차가 실제로 답할 수 있는 범위만 담았습니다. 없는 경험은 만들지 않았습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT -->
+  <section id="fit">
+    <div class="wrap">
+      <p class="eyebrow">For whom</p>
+      <h2>이런 분께 맞습니다</h2>
+      <div class="fit">
+        <div class="col yes">
+          <h3>맞는 경우</h3>
+          <ul>
+            <li>데이터 엔지니어 2~6년차로 이직을 준비 중</li>
+            <li>서류는 통과하는데 기술면접에서 자꾸 막히는 분</li>
+            <li>경력기술서를 "무엇을 했는지"로만 써 왔던 분</li>
+            <li>면접 전날 무엇을 다시 봐야 할지 모르겠는 분</li>
+            <li>Airflow·Spark·DW를 실무에서 쓰지만 설명은 자신 없는 분</li>
+          </ul>
+        </div>
+        <div class="col no">
+          <h3>맞지 않는 경우</h3>
+          <ul>
+            <li>코딩 테스트 문제 풀이집을 찾는 분 (다루지 않습니다)</li>
+            <li>자격증 요약·기출 해설이 필요한 분</li>
+            <li>특정 회사의 면접 후기·기출 질문을 원하는 분</li>
+            <li>10년차 이상 시니어·리드 포지션 전략이 필요한 분</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" style="background:#fff;">
+    <div class="wrap narrow">
+      <p class="eyebrow">How to buy</p>
+      <h2>구매는 세 단계</h2>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div><h3>구매 버튼을 누르고 이메일을 남깁니다</h3><p>PDF를 받으실 이메일 주소를 입력합니다. 결제 수단(송금 링크 또는 계좌 이체)을 고릅니다.</p></div></div>
+        <div class="step"><div class="dot">2</div><div><h3>9,900원을 결제합니다</h3><p>송금 링크가 열리면 그대로 결제하고, 계좌 이체라면 안내된 계좌로 입금합니다.</p></div></div>
+        <div class="step"><div class="dot">3</div><div><h3>확인 후 24시간 내 PDF 발송</h3><p>입금이 확인되면 입력하신 이메일로 PDF 파일을 보내드립니다. 파일은 공개 링크로 배포하지 않습니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 것</h2>
+      <details><summary>PDF는 몇 쪽인가요?</summary><p>A4 23쪽입니다. 표지와 목차를 포함하며, 인쇄해도 읽기 좋게 조판했습니다.</p></details>
+      <details><summary>어떤 형식으로 받나요?</summary><p>PDF 파일을 이메일로 보내드립니다. 휴대폰·태블릿·PC 어디서든 열 수 있습니다.</p></details>
+      <details><summary>환불이 되나요?</summary><p>PDF라는 상품 특성상 발송 후에는 환불이 어렵습니다. 구매 전에 목차와 미리보기 3쪽을 꼭 확인해 주세요. 파일이 열리지 않는 등 문제가 있으면 다시 보내드립니다.</p></details>
+      <details><summary>회사 이름이나 실제 인물이 나오나요?</summary><p>아닙니다. 본문의 모든 사례는 특정 회사·개인을 식별할 수 없도록 재구성한 범용 사례입니다.</p></details>
+      <details><summary>면접이 내일인데 지금 사도 되나요?</summary><p>5장(2쪽)과 4.1 자기소개, 5.6 문장 카드만 읽어도 당일 준비가 됩니다. 목차의 "목적별 바로 가기"를 참고하세요.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap narrow" style="text-align:center;">
+      <p class="eyebrow" style="color:#E9A45B;">Ready</p>
+      <h2>면접은 아는 것을 꺼내는 날입니다</h2>
+      <p class="sub" style="color:#C7D0DC;">꺼내는 순서만 정리해 두면, 준비는 훨씬 짧아집니다.</p>
+      <div class="price" style="justify-content:center;">
+        <span class="now">9,900원</span>
+        <span class="was">19,900원</span>
+      </div>
+      <button class="btn js-open" style="margin-top:8px;">지금 구매하기 →</button>
+      <p class="micro" style="color:#8C99AB;">23쪽 PDF · 구매 확인 후 24시간 내 발송</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>데이터 엔지니어 실전 이직 면접 치트시트</b> · 2026 Edition</div>
+    <div>본 페이지의 모든 사례는 특정 회사·개인을 식별할 수 없도록 재구성한 범용 사례입니다.</div>
+    <div>문의는 구매 시 안내되는 메일로 회신해 주시면 확인 후 답변드립니다.</div>
+    <div style="margin-top:10px; color:#4F5A69;">© 2026 DE Career Kit. 무단 배포·재판매를 금합니다.</div>
+  </div>
+</footer>
+
+<!-- sticky mobile cta -->
+<div class="sticky">
+  <div class="p">9,900원 <small>19,900원</small></div>
+  <button class="btn js-open">구매하기</button>
+</div>
+
+<!-- payment modal -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="backdrop" data-close></div>
+  <div class="sheet" id="paySheet">
+    <button class="close" data-close aria-label="닫기">×</button>
+    <h3 id="payTitle">구매하기</h3>
+    <p class="prod">데이터 엔지니어 실전 이직 면접 치트시트 · PDF 23쪽</p>
+    <div class="amount"><span>결제 금액</span><b id="payAmount">9,900원</b></div>
+
+    <!-- step 1 -->
+    <div id="step1">
+      <label for="buyerEmail">PDF를 받을 이메일</label>
+      <input id="buyerEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+      <p class="hint">입금 확인 후 이 주소로 PDF를 보내드립니다. 오타가 없는지 확인해 주세요.</p>
+      <button class="btn block" id="btnPayLink">송금 링크로 결제하기</button>
+      <button class="btn block ghost" id="btnAccount">계좌 이체로 결제하기</button>
+      <p class="hint" style="margin-bottom:0;">결제 전에 목차와 미리보기 3쪽을 확인해 주세요. PDF 발송 후에는 환불이 어렵습니다.</p>
+    </div>
+
+    <!-- step 2 -->
+    <div id="step2" hidden>
+      <div class="note">아래 계좌로 <b id="acctAmount">9,900원</b>을 입금해 주세요. 입금 확인 후 이메일로 PDF를 보내드립니다.</div>
+      <div class="acct">
+        <div class="row"><span class="k">은행</span><span class="v" id="acctBank">—</span></div>
+        <div class="row"><span class="k">계좌번호</span><span class="v" id="acctNo">—</span><button class="copy" data-copy="acct">복사</button></div>
+        <div class="row"><span class="k">예금주</span><span class="v" id="acctHolder">—</span></div>
+      </div>
+      <button class="btn block" id="btnPaid">입금했어요</button>
+      <button class="back" id="btnBack">← 결제 수단 다시 고르기</button>
+    </div>
+
+    <!-- step 3 -->
+    <div id="step3" hidden>
+      <div class="note">주문 정보를 복사해 판매자에게 보내 주세요. 확인 후 24시간 안에 입력하신 이메일로 PDF를 보내드립니다.</div>
+      <pre class="orderbox" id="orderBox"></pre>
+      <button class="btn block" id="btnCopyOrder">주문 정보 복사</button>
+      <a class="btn block ghost" id="btnMailOrder" href="#" hidden>메일로 보내기</a>
+      <button class="back" id="btnClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- lightbox -->
+<div class="lb" id="lightbox"><button class="x" aria-label="닫기">×</button><img alt="PDF 미리보기 크게 보기"></div>
+
+<script>
+/* =========================================================
+   PAYMENT_CONFIG — 결제 정보는 여기만 고치면 됩니다.
+   1) payUrl : 토스·카카오페이 송금 링크. 값이 있으면 '송금 링크' 버튼이 열립니다.
+   2) bank   : 계좌 이체 정보. 계좌번호 복사 버튼이 자동으로 붙습니다.
+   3) orderEmail : 주문 정보를 받을 판매자 메일. 값이 있으면 '메일로 보내기' 버튼이 생깁니다.
+   ========================================================= */
+const PAYMENT_CONFIG = {
+  productName: "데이터 엔지니어 실전 이직 면접 치트시트 (PDF 23쪽)",
+  price: 9900,
+  originalPrice: 19900,
+
+  // 송금 링크 (토스/카카오페이) — 발급 후 URL만 넣으면 버튼이 활성화됩니다.
+  payUrl: "",
+  payUrlLabel: "송금 링크로 결제하기",
+
+  // 계좌 이체
+  bank: {
+    bankName: "신한은행",
+    accountNumber: "110-436-650893",
+    holder: "김*민"
+  },
+
+  // 주문 정보 수신 메일 (선택) — 비워 두면 '메일로 보내기' 버튼이 숨겨집니다.
+  orderEmail: ""
+};
+
+(function(){
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  const $ = s => document.querySelector(s);
+  const modal = $('#payModal');
+
+  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  // 가격 표시 동기화
+  setText('payAmount', won(PAYMENT_CONFIG.price));
+  setText('acctAmount', won(PAYMENT_CONFIG.price));
+  setText('acctBank', PAYMENT_CONFIG.bank.bankName);
+  setText('acctNo', PAYMENT_CONFIG.bank.accountNumber);
+  setText('acctHolder', PAYMENT_CONFIG.bank.holder || '—');
+
+  const payBtn = $('#btnPayLink');
+  payBtn.textContent = PAYMENT_CONFIG.payUrlLabel || '송금 링크로 결제하기';
+  if (!PAYMENT_CONFIG.payUrl){
+    payBtn.disabled = true;
+    payBtn.style.opacity = .45;
+    payBtn.style.cursor = 'not-allowed';
+    payBtn.title = '송금 링크 준비 중입니다. 계좌 이체를 이용해 주세요.';
+  }
+
+  const show = id => { ['step1','step2','step3'].forEach(s => document.getElementById(s).hidden = (s !== id)); };
+  const email = () => ($('#buyerEmail').value || '').trim();
+  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+  function openModal(){
+    show('step1');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { try { $('#buyerEmail').focus({preventScroll:true}); } catch(e){} }, 120);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.js-open').forEach(b => b.addEventListener('click', openModal));
+  modal.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeModal(); closeLb(); } });
+
+  // step 1 → 송금 링크
+  payBtn.addEventListener('click', () => {
+    if (!validEmail(email())) return alert('PDF를 받을 이메일을 정확히 입력해 주세요.');
+    window.open(PAYMENT_CONFIG.payUrl, '_blank', 'noopener');
+    buildOrder();
+    show('step3');
+  });
+
+  // step 1 → 계좌 이체
+  $('#btnAccount').addEventListener('click', () => {
+    if (!validEmail(email())) return alert('PDF를 받을 이메일을 정확히 입력해 주세요.');
+    show('step2');
+  });
+  $('#btnBack').addEventListener('click', () => show('step1'));
+  $('#btnPaid').addEventListener('click', () => { buildOrder(); show('step3'); });
+  $('#btnClose2').addEventListener('click', closeModal);
+
+  let orderText = '';
+  function buildOrder(){
+    const t = new Date();
+    const stamp = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0')
+      + ' ' + String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+    orderText = [
+      '[구매 요청]',
+      '상품: ' + PAYMENT_CONFIG.productName,
+      '금액: ' + won(PAYMENT_CONFIG.price),
+      '받을 이메일: ' + email(),
+      '입금 계좌: ' + PAYMENT_CONFIG.bank.bankName + ' ' + PAYMENT_CONFIG.bank.accountNumber,
+      '신청 시각: ' + stamp
+    ].join('\n');
+    $('#orderBox').textContent = orderText;
+
+    const mail = $('#btnMailOrder');
+    if (PAYMENT_CONFIG.orderEmail){
+      mail.hidden = false;
+      mail.href = 'mailto:' + PAYMENT_CONFIG.orderEmail
+        + '?subject=' + encodeURIComponent('[구매 요청] 데이터 엔지니어 이직 치트시트')
+        + '&body=' + encodeURIComponent(orderText);
+    } else {
+      mail.hidden = true;
+    }
+  }
+
+  // 복사
+  async function copyText(text, btn){
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(_){}
+      document.body.removeChild(ta);
+    }
+    if (btn){
+      const old = btn.textContent;
+      btn.textContent = '복사됨'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1400);
+    }
+  }
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', () => copyText(PAYMENT_CONFIG.bank.accountNumber, btn));
+  });
+  $('#btnCopyOrder').addEventListener('click', () => copyText(orderText, $('#btnCopyOrder')));
+
+  // lightbox
+  const lb = $('#lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(f => {
+    f.addEventListener('click', () => {
+      lbImg.src = f.dataset.src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); if (!modal.classList.contains('open')) document.body.style.overflow = ''; }
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) closeLb(); });
+})();
+</script>
+</body>
+</html>
