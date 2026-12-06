@@ -188,7 +188,7 @@
   .acct .row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--line);}
   .acct .row:last-child{border-bottom:0;}
   .acct .k{font-size:12px; color:var(--muted);}
-  .acct .v{font-weight:800; color:var(--navy); font-size:15px; letter-spacing:.01em;}
+  .acct .v{font-weight:800; color:var(--navy); font-size:15px; letter-spacing:.01em; margin-left:auto; text-align:right;}
   .copy{border:1px solid var(--line); background:#fff; color:var(--muted); font-size:11.5px; font-weight:700;
     padding:6px 9px; border-radius:8px; cursor:pointer; font-family:inherit; white-space:nowrap;}
   .copy:hover{border-color:var(--navy); color:var(--navy);}
@@ -206,6 +206,7 @@
   .lb .x{position:absolute; top:16px; right:18px; background:none; border:0; color:#fff; font-size:30px; cursor:pointer;}
 
   [hidden]{display:none !important;}
+  .is-hidden{display:none !important;}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
 </style>
 </head>
@@ -485,7 +486,7 @@
       <div class="note">주문 정보를 복사해 판매자에게 보내 주세요. 확인 후 24시간 안에 입력하신 이메일로 PDF를 보내드립니다.</div>
       <pre class="orderbox" id="orderBox"></pre>
       <button class="btn block" id="btnCopyOrder">주문 정보 복사</button>
-      <a class="btn block ghost" id="btnMailOrder" href="#" hidden>메일로 보내기</a>
+      <a class="btn block ghost is-hidden" id="btnMailOrder" href="#">메일로 보내기</a>
       <button class="back" id="btnClose2">닫기</button>
     </div>
   </div>
@@ -596,12 +597,12 @@ const PAYMENT_CONFIG = {
 
     const mail = $('#btnMailOrder');
     if (PAYMENT_CONFIG.orderEmail){
-      mail.hidden = false;
+      mail.classList.remove('is-hidden');
       mail.href = 'mailto:' + PAYMENT_CONFIG.orderEmail
         + '?subject=' + encodeURIComponent('[구매 요청] 데이터 엔지니어 이직 치트시트')
         + '&body=' + encodeURIComponent(orderText);
     } else {
-      mail.hidden = true;
+      mail.classList.add('is-hidden');
     }
   }
 
