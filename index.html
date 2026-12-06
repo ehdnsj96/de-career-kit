@@ -520,7 +520,9 @@ const PAYMENT_CONFIG = {
   },
 
   // 주문 정보 수신 메일 (선택) — 비워 두면 '메일로 보내기' 버튼이 숨겨집니다.
-  orderEmail: ""
+  orderEmail: "",
+  openChatUrl: "https://open.kakao.com/o/sQfxNc0i",
+  openChatLabel: "오픈채팅으로 주문 정보 보내기"
 };
 
 (function(){
@@ -597,7 +599,13 @@ const PAYMENT_CONFIG = {
     $('#orderBox').textContent = orderText;
 
     const mail = $('#btnMailOrder');
-    if (PAYMENT_CONFIG.orderEmail){
+    if (PAYMENT_CONFIG.openChatUrl){
+      mail.classList.remove('is-hidden');
+      mail.textContent = PAYMENT_CONFIG.openChatLabel || '오픈채팅으로 보내기';
+      mail.href = PAYMENT_CONFIG.openChatUrl;
+      mail.target = '_blank';
+      mail.rel = 'noopener';
+    } else if (PAYMENT_CONFIG.orderEmail){
       mail.classList.remove('is-hidden');
       mail.href = 'mailto:' + PAYMENT_CONFIG.orderEmail
         + '?subject=' + encodeURIComponent('[구매 요청] 데이터 엔지니어 이직 치트시트')
